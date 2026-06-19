@@ -1,6 +1,12 @@
-# Kanji SRS Flashcard v1
+# Kanji SRS Flashcard v2
 
 App web offline generata dal PDF `kanji perapp.pdf`.
+
+## Novità v2
+
+- Corretto il problema della flashcard che in alcuni browser/Safari poteva apparire specchiata o illeggibile dopo il click.
+- Nel pannello laterale i significati delle prossime schede sono nascosti, così il ripasso non viene facilitato.
+- Aggiornato il service worker alla cache v2 per forzare il refresh dei file su GitHub Pages.
 
 ## Come usarla
 
@@ -19,4 +25,4 @@ I progressi sono salvati nel browser con `localStorage`. Dalla sezione **Progres
 
 ## Nota
 
-Questa v1 usa il PDF compatto con gruppi, indice dei significati e pagine. Una v2 può aggiungere etimologia, componenti e spiegazioni mnemoniche se viene fornito il PDF completo.
+Questa v2 usa il PDF compatto con gruppi, indice dei significati e pagine. Una versione successiva può aggiungere etimologia, componenti e spiegazioni mnemoniche se viene fornito il PDF completo.

@@ -200,21 +200,20 @@
 
           <div class="card-stage">
             <button class="flashcard ${flipped ? 'is-flipped' : ''}" id="flashcard" aria-label="Flashcard: clicca per girare">
-              <div class="flashcard__inner">
-                <div class="flashcard__face front">
-                  <div class="card-front">
-                    <p class="kanji-big">${currentCard.kanji}</p>
-                    <p class="card-hint">clicca per vedere i significati</p>
-                  </div>
-                </div>
-                <div class="flashcard__face back">
+              <div class="flashcard__surface">
+                ${flipped ? `
                   <div class="card-back">
                     <p class="meaning-title">${currentCard.kanji}</p>
                     <div class="meaning-list">${currentCard.meanings.map(m => `<span class="meaning-chip">${escapeHtml(m)}</span>`).join('')}</div>
                     <p class="page-badge">📖 Pagina del libro: ${currentCard.page}</p>
                     <p class="card-hint">${escapeHtml(currentCard.groupTitle)} · card ${currentCard.indexInGroup}</p>
                   </div>
-                </div>
+                ` : `
+                  <div class="card-front">
+                    <p class="kanji-big">${currentCard.kanji}</p>
+                    <p class="card-hint">clicca per vedere i significati</p>
+                  </div>
+                `}
               </div>
             </button>
           </div>
@@ -229,12 +228,13 @@
 
         <aside class="side-panel">
           <h3>Scheda corrente</h3>
-          <div class="mini-card">
+          <div class="mini-card mini-card--hidden-meaning">
             <span class="mini-kanji">${currentCard.kanji}</span>
-            <div><strong>${currentCard.meanings.slice(0, 2).map(escapeHtml).join(', ')}</strong><span>p. ${currentCard.page} · livello ${st.level}</span></div>
+            <div><strong>p. ${currentCard.page}</strong><span>${escapeHtml(currentCard.groupTitle)} · livello ${st.level}</span></div>
             <span class="pill muted">${fmtDate(st.due)}</span>
           </div>
           <h3 style="margin-top:20px;">Prossime nel mazzo</h3>
+          <p class="side-note">Per non facilitare il ripasso, qui vedi solo kanji, pagina e gruppo.</p>
           <div class="mini-list">${[currentCard, ...currentQueue].slice(0, 12).map(card => miniCard(card)).join('')}</div>
         </aside>
       </section>
@@ -249,9 +249,9 @@
   function miniCard(card) {
     const st = stateFor(card);
     return `
-      <div class="mini-card">
+      <div class="mini-card mini-card--hidden-meaning">
         <span class="mini-kanji">${card.kanji}</span>
-        <div><strong>${card.meanings.slice(0, 2).map(escapeHtml).join(', ')}</strong><span>p. ${card.page} · ${card.groupTitle}</span></div>
+        <div><strong>p. ${card.page}</strong><span>${escapeHtml(card.groupTitle)}</span></div>
         <span class="pill muted">L${st.level}</span>
       </div>
     `;
