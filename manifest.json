@@ -1,0 +1,16 @@
+{
+  "name": "Kanji SRS Flashcard",
+  "short_name": "Kanji SRS",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#fff8ea",
+  "theme_color": "#1d3557",
+  "description": "Flashcard SRS per i 30 gruppi di kanji.",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

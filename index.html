@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#1d3557" />
+  <title>Kanji SRS - Flashcard</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div class="hero__copy">
+        <p class="eyebrow">目指せ！教育漢字完全習得</p>
+        <h1>Kanji SRS</h1>
+        <p class="subtitle">Ripassa i kanji per gruppi, gira la scheda e programma il prossimo ripasso.</p>
+      </div>
+      <div class="hero__seal" aria-hidden="true">漢</div>
+    </header>
+
+    <nav class="topbar" aria-label="Navigazione principale">
+      <button class="nav-btn active" data-view="home">Gruppi</button>
+      <button class="nav-btn" data-view="due">Da ripassare</button>
+      <button class="nav-btn" data-view="search">Cerca</button>
+      <button class="nav-btn" data-view="settings">Progressi</button>
+    </nav>
+
+    <section id="summary" class="summary-grid" aria-live="polite"></section>
+
+    <main id="app" class="main-panel"></main>
+  </div>
+
+  <template id="group-card-template">
+    <article class="group-card">
+      <div class="group-card__top">
+        <span class="pill group-number"></span>
+        <span class="pill muted group-count"></span>
+      </div>
+      <h2></h2>
+      <p class="group-meta"></p>
+      <div class="kanji-ribbon"></div>
+      <div class="progress-line"><span></span></div>
+      <div class="group-card__stats"></div>
+      <button class="primary full">Studia questo gruppo</button>
+    </article>
+  </template>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
